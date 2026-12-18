@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" style="-fx-font-size: 14px;">
+    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+    <top><Label text="LIBROTECH Online" style="-fx-font-size: 25px; -fx-font-weight: bold; -fx-padding: 0 0 12 0;"/></top>
+    <center>
+        <TabPane fx:id="pestanas" tabClosingPolicy="UNAVAILABLE">
+            <tabs>
+                <Tab text="Catálogo">
+                    <VBox spacing="10" style="-fx-padding: 12;">
+                        <HBox spacing="8">
+                            <TextField fx:id="filtro" promptText="Buscar por título" onAction="#buscar"/>
+                            <Button text="Buscar" onAction="#buscar"/>
+                            <Button text="Recargar datos" onAction="#recargar"/>
+                        </HBox>
+                        <TableView fx:id="catalogo" VBox.vgrow="ALWAYS"/>
+                        <Label text="Registro cliente" style="-fx-font-weight: bold;"/>
+                        <HBox spacing="8">
+                            <TextField fx:id="nombreCliente" promptText="Nombre cliente" HBox.hgrow="ALWAYS"/>
+                            <TextField fx:id="direccionCliente" promptText="Dirección" HBox.hgrow="ALWAYS"/>
+                            <Button text="Registrar cliente" onAction="#registrarCliente"/>
+                        </HBox>
+                        <Label fx:id="modo" text="Registro libro" style="-fx-font-weight: bold;"/>
+                        <HBox spacing="8">
+                            <TextField fx:id="titulo" promptText="Título" HBox.hgrow="ALWAYS"/>
+                            <Label text="Categoría"/><ComboBox fx:id="tipo" promptText="Categoría" prefWidth="120"/>
+                            <TextField fx:id="precio" promptText="Precio CLP" prefWidth="115"/>
+                            <TextField fx:id="stock" promptText="Stock" prefWidth="90"/>
+                            <CheckBox fx:id="activo" text="Activo" selected="true"/>
+                        </HBox>
+                        <HBox spacing="8">
+                            <Button text="Guardar" onAction="#guardar"/>
+                            <Button text="Editar seleccionado" onAction="#editar"/>
+                            <Button text="Eliminar seleccionado" onAction="#eliminar"/>
+                            <Button text="Limpiar" onAction="#limpiar"/>
+                        </HBox>
+                    </VBox>
+                </Tab>
+                <Tab fx:id="pestanaPedidos" text="Pedidos">
+                    <VBox spacing="10" style="-fx-padding: 12;">
+                        <HBox spacing="8">
+                            <Button text="Actualizar pedidos" onAction="#cargarPedidos"/>
+                            <Button text="Modificar pedido" onAction="#editarPedido"/>
+                        </HBox>
+                        <TableView fx:id="pedidosGuardados" prefHeight="185" minHeight="120" VBox.vgrow="ALWAYS">
+                            <placeholder><Label text="Sin pedidos guardados"/></placeholder>
+                        </TableView>
+                        <Label fx:id="modoPedido" text="Nuevo pedido" style="-fx-font-weight: bold;"/>
+                        <HBox spacing="8">
+                            <ComboBox fx:id="cliente" promptText="Cliente" prefWidth="190"/>
+                            <ComboBox fx:id="libroPedido" promptText="Libro" prefWidth="285"/>
+                            <TextField fx:id="cantidad" promptText="Cantidad" prefWidth="100"/>
+                            <Button text="Agregar libro" onAction="#agregar"/>
+                            <Button text="Modificar línea" onAction="#modificarLinea"/>
+                        </HBox>
+                        <TableView fx:id="carrito" VBox.vgrow="ALWAYS"/>
+                        <Label fx:id="total"/>
+                        <HBox spacing="8">
+                            <Button text="Quitar línea" onAction="#quitar"/>
+                            <Button fx:id="guardarPedido" text="Confirmar pedido" onAction="#confirmar"/>
+                            <Button fx:id="cancelarPedido" text="Cancelar edición" disable="true" onAction="#cancelarEdicionPedido"/>
+                        </HBox>
+                    </VBox>
+                </Tab>
+                <Tab fx:id="pestanaHistorial" text="Historial">
+                    <VBox spacing="10" style="-fx-padding: 12;">
+                        <HBox spacing="8">
+                            <Button text="Actualizar historial" onAction="#cargarHistorial"/>
+                            <Button text="Modificar pedido" onAction="#editarPedidoHistorial"/>
+                        </HBox>
+                        <TableView fx:id="ventas" VBox.vgrow="ALWAYS"/>
+                    </VBox>
+                </Tab>
+            </tabs>
+        </TabPane>
+    </center>
+    <bottom><Label fx:id="estado" wrapText="true" style="-fx-padding: 10 0 0 0;"/></bottom>
+</BorderPane>
